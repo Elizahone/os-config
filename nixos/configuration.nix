@@ -137,6 +137,7 @@
     wget
     vivaldi
     pwvucontrol
+    adwaita-icon-theme
   ];
 
   # programs.hyprland = {
