@@ -124,10 +124,9 @@
     };
   };
 
+  fonts.enableDefaultPackages = true;
   fonts.packages = with pkgs; [
-    nerd-fonts.roboto-mono
-    noto-fonts-cjk-sans
-    noto-fonts-cjk-serif
+    nerd-fonts.code-new-roman
   ];
 
   services.xserver.videoDrivers = ["nvidia"];
