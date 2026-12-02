@@ -41,7 +41,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "foot"
 local fileManager = "dolphin"
-local menu        = "hyprlauncher"
+local menu        = "tofi-drun --drun-launch=true"
 
 
 -------------------

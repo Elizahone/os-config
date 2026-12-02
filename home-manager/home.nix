@@ -21,10 +21,14 @@
       configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/nvim";
       configFile.herdr.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/herdr";
       configFile.foot.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/foot";
+      configFile.tofi.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/tofi";
   };
+
+
   home.packages = with pkgs; [
-    fastfetch
+    # xdg-utils
     wl-clipboard
+    fastfetch
     tree-sitter
     ripgrep
     unzip
@@ -38,6 +42,8 @@
 
 
     unstablePkgs.claude-code
+    unstablePkgs.zotero
+    tofi
     # pkgs-unstable.claude-code
 
   ];

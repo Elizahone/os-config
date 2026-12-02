@@ -10,11 +10,6 @@
     extraConfig = builtins.readFile ../../dotfiles/dot-config/hypr/hyprland.lua;
   };
 
-  # HM 第一次接管 ~/.config/hypr/hyprland.lua 时，该文件还是 Hyprland 自动生成
-  # 的旧文件，不加 force 会报 "Existing file ... would be clobbered" 激活失败。
-  # xdg.configFile."hypr/hyprland.lua".force = true;
-
-  services.hyprlauncher.enable = true;
 
   programs.hyprlock = {
     enable = true;
