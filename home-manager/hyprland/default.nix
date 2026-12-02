@@ -24,7 +24,6 @@
     enable = true;
     settings = {
       general = {
-        disable_loading_bar = true;
         hide_cursor = true;
       };
 
@@ -61,7 +60,6 @@
           check_color = "rgb(204, 136, 34)";
           fail_color = "rgb(204, 34, 34)"; # if authentication failed, changes outer_color and fail message color
           fail_text = "<i>$FAIL <b>($ATTEMPTS)</b></i>"; # can be set to empty
-          fail_transition = 300; # transition time in ms between normal outer_color and fail_color
           capslock_color = -1;
           numlock_color = -1;
           bothlock_color = -1; # when both locks are active. -1 means don't change outer color (same for above)
@@ -104,9 +102,14 @@
     enable = true;
     settings = {
       general = {
-        lock_cmd = "pidof hyprlock || hyprlock";
+        # logind 的 Lock 信号（loginctl lock-session）触发：先关 piuma，再拉起 hyprlock
+        lock_cmd = "pkill -x piuma; pidof hyprlock || hyprlock";
+        # 合成器真正锁屏/解锁时触发（hyprland-lock-notification-v1），
+        # 覆盖手动执行 hyprlock 等非 logind 路径；解锁后重新拉起 piuma
+        on_lock_cmd = "pkill -x piuma";
+        on_unlock_cmd = "hyprctl dispatch 'hl.dsp.exec_cmd(\"piuma\")'";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
       };
 
 # listener {
@@ -123,8 +126,8 @@
 
         {
           timeout = 700;
-          on-timeout = "hyprctl dispatch dpms off";
-          on-resume = "hyprctl dispatch dpms on";
+          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"disable\" })'";
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
         }
 
         {

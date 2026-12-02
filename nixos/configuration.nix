@@ -29,6 +29,8 @@
     efi.canTouchEfiVariables = true;
   };
 
+  boot.tmp.cleanOnBoot = true;
+
   boot.kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
 
   networking.hostName = "nixos";

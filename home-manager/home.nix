@@ -15,11 +15,6 @@
     ./hyprland
   ];
 
-  # NOTE: flake.nix 中设置了 home-manager.useGlobalPkgs = true，
-  # home-manager 会直接复用系统级 nixpkgs，此模块不能再设置 nixpkgs.*（否则报
-  # "`nixpkgs` options are disabled when `home-manager.useGlobalPkgs` is enabled"）。
-  # 所需的 overlays 与 allowUnfree 已在 nixos/configuration.nix 中全局配置。
-
   home.sessionPath = [ "$HOME/.local/bin" ];
   xdg = {
       enable = true;
