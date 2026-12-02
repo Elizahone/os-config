@@ -2,6 +2,7 @@
   description = "NixOS config hosted by flake";
 
   inputs = {
+    self.submodules = true;
     nixpkgs.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-26.05/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-unstable/nixexprs.tar.xz";
     home-manager = {
@@ -64,5 +65,6 @@
         ];
       };
     };
+
   };
 }

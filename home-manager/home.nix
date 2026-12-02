@@ -18,12 +18,10 @@
   home.sessionPath = [ "$HOME/.local/bin" ];
   xdg = {
       enable = true;
-      configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dot-config/nvim";
-      configFile.herdr.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dot-config/herdr";
-      configFile.foot.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/dot-config/foot";
+      configFile.nvim.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/nvim";
+      configFile.herdr.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/herdr";
+      configFile.foot.source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/os-config/dotfiles/dot-config/foot";
   };
-
-
   home.packages = with pkgs; [
     fastfetch
     wl-clipboard
@@ -35,9 +33,20 @@
     hyprlauncher
     htop
     uv
+    nix-output-monitor
+    imv
+
+
     unstablePkgs.claude-code
     # pkgs-unstable.claude-code
+
   ];
+
+  # Required when this file is also evaluated standalone via the
+  # `home-manager` CLI. The NixOS module defaults these to the same values, so
+  # both deployment paths agree.
+  home.username = "elzh";
+  home.homeDirectory = "/home/elzh";
 
   home.stateVersion = "26.05";
 }
