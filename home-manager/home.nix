@@ -37,7 +37,6 @@
     hyprlauncher
     htop
     uv
-    nix-output-monitor
     imv
 
 

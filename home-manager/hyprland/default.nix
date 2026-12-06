@@ -19,7 +19,7 @@
       };
 
       background = {
-        path = "/home/elzh/dotfiles/wallpaper/wall0.png"; # supports png, jpg, webp (no animations, though)
+        path = "/home/elzh/os-config/dotfiles/wallpaper/wall0.png"; # supports png, jpg, webp (no animations, though)
         color = "rgba(25, 20, 20, 1.0)";
 
         # all these options are taken from hyprland, see https://wiki.hyprland.org/Configuring/Variables/#blur for explanations

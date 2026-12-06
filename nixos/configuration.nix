@@ -62,7 +62,13 @@
   # };
   environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
 
-  nix.settings.substituters = [ "https://mirrors.ustc.edu.cn/nix-channels/store" ];
+  nix.settings.substituters = [
+    "https://mirrors.ustc.edu.cn/nix-channels/store"
+    "https://nix-community.cachix.org"
+  ];
+  nix.settings.trusted-public-keys = [
+    "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
+  ];
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.channel.enable = false;
   nix.settings.trusted-users = ["elzh"];
@@ -150,6 +156,7 @@
   programs.nix-ld = {
     enable = true;
   };
+
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

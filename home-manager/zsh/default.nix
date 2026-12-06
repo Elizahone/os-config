@@ -23,6 +23,10 @@
     # Content of .zshrc: the old utils.sh functions and the prompt.
     initContent = ''
       bindkey -e
+      # Treat / as a word separator for zle, so ^W (backward-kill-word) deletes
+      # one path component instead of the whole path. The default WORDCHARS is
+      # '*?_-.[]~=/&;!#$%^(){}<>'; this is the same list without the /.
+      WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'
       # ── shell functions ──────────────────────────────────────────────────
       elzh_proxy() {
         case $1 in
