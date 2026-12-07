@@ -96,6 +96,8 @@
   };
 
   security.rtkit.enable = true;
+
+
   services.pipewire = {
     enable = true; # if not already enabled
     alsa.enable = true;
@@ -176,6 +178,26 @@
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
+
+
+  # Allow running mihomo as a normal user with TUN mode enabled.
+  security.wrappers.mihomo = {
+    source = "${pkgs.mihomo}/bin/mihomo";
+    capabilities = "cap_net_admin,cap_net_raw+ep";
+    owner = "root";
+    group = "root";
+  };
+
+  networking.firewall = {
+    # mihomo TUN traffic enters through the Meta interface.
+    trustedInterfaces = [ "Meta" ];
+    # mihomo hijacks DNS and answers with the upstream DNS server's address
+    # (e.g. the router 192.168.133.x) as the source, but the reply arrives on
+    # Meta. Strict reverse-path filtering drops those replies, so every name
+    # lookup times out (magpie: getaddrinfo EAI_AGAIN).
+    # Note: extraReversePathFilterRules only works with the nftables backend.
+    checkReversePath = "loose";
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you
