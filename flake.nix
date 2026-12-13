@@ -3,10 +3,10 @@
 
   inputs = {
     self.submodules = true;
-    nixpkgs.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-26.05/nixexprs.tar.xz";
+    nixpkgs.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-26.11/nixexprs.tar.xz";
     nixpkgs-unstable.url = "https://mirrors.ustc.edu.cn/nix-channels/nixos-unstable/nixexprs.tar.xz";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "git+https://git.nju.edu.cn/nix-mirror/home-manager.git?ref=release-26.11";
       # The `follows` keyword in inputs is used for inheritance.
       # Here, `inputs.nixpkgs` of home-manager is kept consistent with
       # the `inputs.nixpkgs` of the current flake,

@@ -72,6 +72,11 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.channel.enable = false;
   nix.settings.trusted-users = ["elzh"];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 3d";
+  };
 
   services.tlp = {
     enable = true;
@@ -106,13 +111,16 @@
     #jack.enable = true;
   };
 
+  virtualisation.podman = {
+    enable = true;
+  };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."elzh" = {
     isNormalUser = true;
     description = "Elizahone";
     hashedPassword = "$y$j9T$jkAnhxNcDTxY9Ag5vkQkI.$ts5jIWW8KZDKjgd7WZsUpDzeC0gUDcCSglcQVN9q9q1";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" "podman" ];
     shell = pkgs.zsh;
     packages = with pkgs; [];
   };
